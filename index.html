@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <meta name="description" content="客語拼音對照、歌詞轉寫與 AI 音樂創作靈感工具。">
+  <title>山歌製作所 — 客語拼音與創作靈感</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="山歌製作所首頁"><span class="brand-mark" aria-hidden="true">山</span><span>山歌製作所<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="主要導覽"><a href="#converter">拼音轉寫</a><a href="#dictionary">詞彙對照</a><a href="#inspiration">靈感產生器</a><a href="#prompt">AI Prompt</a></nav>
+      <a class="header-link" href="#converter"><span>開始創作</span><span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> HAKKA SONGWRITING TOOLKIT <span class="eyebrow-line"></span></div>
+          <h1>讓客語的聲音，<br><em>被好好唱出來。</em></h1>
+          <p class="hero-lede">拼音轉寫、詞彙探索、歌曲靈感與 AI 音樂 Prompt，<br class="desktop-only">從一句客話，開始一首新歌。</p>
+          <div class="hero-actions"><a class="button button-dark" href="#converter">試試歌詞轉寫 <span aria-hidden="true">↓</span></a><a class="text-link" href="#dictionary">探索客語詞彙 <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-note"><span class="note-icon">✳</span><span>四縣腔・海陸腔・多文字發音提示</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-sun"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-hill hill-back"></div><div class="art-hill hill-front"></div>
+          <div class="art-label"><span>客家山歌</span><b>聲聲不息</b><i>♪</i></div><div class="art-caption">TAIWAN · HAKKA · 01</div>
+        </div>
+        <div class="hero-index"><span>01</span><span class="index-rule"></span><span>04</span></div>
+      </section>
+
+      <section class="section section-converter" id="converter">
+        <div class="section-heading"><div><div class="section-kicker">01 / SINGABLE ROMANIZATION</div><h2>歌詞轉寫器<span class="heading-period">.</span></h2></div><p>把客語拼音或熟悉的客語歌詞，轉成更容易提示模型發音的文字。</p></div>
+        <div class="converter-layout">
+          <div class="converter-card panel">
+            <div class="card-topline">
+              <div class="mode-tabs" role="tablist" aria-label="輸入格式"><button class="mode-tab active" type="button" data-mode="han" role="tab" aria-selected="true">漢字歌詞</button><button class="mode-tab" type="button" data-mode="roman" role="tab" aria-selected="false">客語拼音</button></div>
+              <label class="dialect-select"><span>腔調</span><select id="convertDialect" aria-label="轉寫腔調"><option value="four">四縣腔</option><option value="hailu">海陸腔</option></select></label>
+            </div>
+            <div class="input-label-row"><label for="sourceText" id="sourceLabel">輸入客語漢字</label><span id="inputCount">0 字</span></div>
+            <textarea id="sourceText" class="lyric-input" spellcheck="false" aria-describedby="convertHint">亻厓係客家人
+世世代代講客話</textarea>
+          <div class="input-hint" id="convertHint"><span class="hint-bullet">i</span>已擴充常用詞組與字詞讀音；未收錄漢字會保留原樣，請再按母語發音修正。</div>
+            <div class="converter-controls"><button class="button button-primary" id="convertButton" type="button"><span>轉成演唱拼寫</span><span aria-hidden="true">→</span></button><button class="button button-quiet" id="loadExample" type="button">載入歌詞範例</button></div>
+          </div>
+          <div class="output-card panel">
+            <div class="output-head"><div><div class="output-eyebrow"><span class="live-dot"></span> SINGABLE TEXT</div><h3>演唱拼寫</h3></div><button class="icon-copy" type="button" data-copy="convertedText" aria-label="複製演唱拼寫" title="複製演唱拼寫">▢</button></div>
+            <pre id="convertedText" class="converted-output" aria-live="polite"></pre>
+            <div class="output-foot"><span id="convertStatus">準備轉寫</span><span>每行對應一行歌詞</span></div>
+            <div class="rule-strip"><span class="rule-glyph">ґ</span><span><b>發音防雷提示</b> 用不同文字提示子音、母音與鼻音，降低英文拼讀干擾。</span></div>
+          </div>
+        </div>
+        <div class="syllable-guide">
+          <div class="guide-heading"><div><div class="section-kicker">SOUND & SYLLABLE REFERENCE</div><h3>聲韻母拼寫小抄<span class="heading-period">.</span></h3></div><span>以空格切分音節・保留尾音</span></div>
+          <div class="guide-grid">
+            <article class="guide-card"><div class="guide-card-title"><span>01</span><b>聲母防雷</b></div><div class="guide-row"><code>ph</code><span>→</span><code>пh</code><small>送氣 p，避開英文 f 音</small></div><div class="guide-row"><code>c / tsh</code><span>→</span><code>цh</code><small>避免英文 tsh 連讀</small></div><div class="guide-row"><code>g + i/e/y</code><span>→</span><code>ґ + i/e/y</code><small>固定硬音提示</small></div></article>
+            <article class="guide-card"><div class="guide-card-title"><span>02</span><b>韻母轉寫</b></div><div class="guide-row"><code>ii / ie / ia</code><span>→</span><code>ư / ye / ya</code><small>保留母音差異</small></div><div class="guide-row"><code>ieu</code><span>→</span><code>yeu</code><small>i 介音明確化</small></div><div class="guide-row"><code>ion / ien / ian</code><span>→</span><code>yon / yen / yan</code><small>鼻韻尾保留</small></div><div class="guide-row"><code>ui / ue / ua</code><span>→</span><code>原形保留</code><small>合口韻逐音節唱</small></div></article>
+            <article class="guide-card"><div class="guide-card-title"><span>03</span><b>鼻音與入聲尾</b></div><div class="guide-row"><code>m / n / ng</code><span>→</span><code>음 / 은 / 응</code><small>限成音節鼻音使用</small></div><div class="guide-row"><code>-m / -n / -ng</code><span>→</span><code>原尾保留</code><small>不要多加母音</small></div><div class="guide-row"><code>-b / -d / -g</code><span>→</span><code>塞音尾保留</code><small>例如 siid5、hag2</small></div><div class="guide-row"><code>ud / od / ug</code><span>→</span><code>短促收尾</code><small>不額外補音節</small></div></article>
+            <article class="guide-card guide-card-tone"><div class="guide-card-title"><span>04</span><b>腔調與調值</b></div><p>拼音輸入可帶數字調值，如 <code>ngai11</code>、<code>hag2</code>、<code>tien53</code>；四縣與海陸的聲母、韻尾及本調可能不同。</p><div class="guide-samples"><span>陰聲韻</span><span>陽聲韻</span><span>入聲韻</span></div></article>
+          </div>
+          <div class="guide-foot">多文字拼寫與母音調號是模型發音提示，不等同官方拼音轉換或精確 IPA。</div>
+        </div>
+        <div class="transcription-note"><span aria-hidden="true">✳</span> 漢字轉寫會優先使用下方詞庫與詞組資料；不在辭庫的字會原樣保留。方音、連讀變調與歌唱母音請以熟悉腔調的母語者校正。</div>
+      </section>
+
+      <section class="section section-dictionary" id="dictionary">
+        <div class="section-heading"><div><div class="section-kicker">02 / WORDS & SOUNDS</div><h2>客語詞彙對照<span class="heading-period">.</span></h2></div><p>從日常詞彙認識聲韻差異，點一下可聽瀏覽器朗讀提示。</p></div>
+        <div class="dictionary-toolbar">
+          <label class="search-box" for="searchInput"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋漢字、拼音或釋義…" autocomplete="off"><kbd>/</kbd></label>
+          <div class="filter-group" role="group" aria-label="腔調篩選"><button class="filter-button active" type="button" data-filter="all" aria-pressed="true">全部 <span id="allCount">59</span></button><button class="filter-button" type="button" data-filter="four" aria-pressed="false">四縣腔</button><button class="filter-button" type="button" data-filter="hailu" aria-pressed="false">海陸腔</button></div>
+        </div>
+        <div class="dictionary-table-wrap panel">
+            <table class="dictionary-table"><thead><tr><th>漢字</th><th>客語拼音 <span class="th-sub">末尾數字為調值</span></th><th>IPA <span class="th-sub">近似</span></th><th>漢語拼音</th><th>英語近似音</th><th>釋義</th><th><span class="sr-only">發音</span></th></tr></thead><tbody id="dictionaryBody"></tbody></table>
+          <div id="emptyState" class="empty-state" hidden><span class="empty-icon">⌕</span><b>找不到符合的詞彙</b><span>試試另一個漢字、拼音或釋義。</span><button id="clearSearch" type="button">清除搜尋</button></div>
+        </div>
+        <div class="dictionary-foot"><span>顯示 <b id="resultCount">59</b> 筆詞彙</span><span class="data-note">數字為調值；IPA、英語近似音僅作參考。</span></div>
+      </section>
+
+      <section class="section section-inspiration" id="inspiration">
+        <div class="section-heading"><div><div class="section-kicker">03 / CREATIVE SPARK</div><h2>歌曲靈感產生器<span class="heading-period">.</span></h2></div><p>選一個情緒與聲音方向，讓靈感先長出第一個畫面。</p></div>
+        <div class="inspiration-layout">
+          <div class="inspiration-controls panel">
+            <div class="select-field"><label for="themeSelect"><span class="field-number">01</span>歌曲主題</label><select id="themeSelect"></select></div>
+            <div class="select-field"><label for="genreSelect"><span class="field-number">02</span>曲風方向</label><select id="genreSelect"></select></div>
+            <div class="inspiration-actions"><button class="button button-dark" id="generateButton" type="button"><span>生成這個組合</span><span aria-hidden="true">↗</span></button><button class="button button-dice" id="randomButton" type="button"><span aria-hidden="true">🎲</span> 隨機靈感大爆發</button></div>
+            <div class="spark-note"><span>✳</span> 靈感可重複抽取，挑中喜歡的再細修。</div>
+          </div>
+          <article class="idea-card" id="ideaCard" aria-live="polite">
+            <div class="idea-card-top"><span class="idea-label"><span class="idea-dot"></span> YOUR NEXT SONG</span><span id="ideaNumber" class="idea-number">IDEA 01</span></div>
+            <div class="idea-title-block"><div id="ideaTheme" class="idea-theme">山路與歸途</div><h3 id="ideaTitle">沿路的燈火</h3><p id="ideaTagline">把沒說完的想念，交給一路亮著的窗。</p></div>
+            <div class="idea-meta"><div><span>建議曲風</span><b id="ideaGenre">Acoustic folk</b></div><div><span>速度</span><b><i id="ideaBpm">82</i> BPM</b></div><div><span>氛圍</span><b id="ideaMood">溫暖・思念</b></div></div>
+            <div class="idea-lyric-grid"><div><div class="lyric-part-label"><span>VERSE</span><span>主歌意境</span></div><p id="verseIdea"></p><div class="rhyme-line"><span>押韻詞</span><b id="verseRhymes"></b></div></div><div><div class="lyric-part-label"><span>CHORUS</span><span>副歌意境</span></div><p id="chorusIdea"></p><div class="rhyme-line"><span>押韻詞</span><b id="chorusRhymes"></b></div></div></div>
+            <div class="idea-card-bottom"><span>從地方記憶寫起，留下自己的腔調。</span><span aria-hidden="true">✳</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-prompt" id="prompt">
+        <div class="section-heading"><div><div class="section-kicker">04 / MUSIC GENERATION</div><h2>AI 音樂 Prompt<span class="heading-period">.</span></h2></div><p>依照目前靈感與轉寫歌詞，快速整理成 Suno / Udio 可用的素材。</p></div>
+        <div class="prompt-grid">
+          <div class="prompt-box panel"><div class="prompt-box-head"><div class="prompt-type"><span class="prompt-type-icon">✳</span><div><b>Music style</b><small>ENGLISH GENERATION PROMPT</small></div></div><button class="copy-button" type="button" data-copy="musicPrompt"><span>▢</span> 一鍵複製</button></div><textarea id="musicPrompt" class="prompt-area" spellcheck="false" aria-label="英文音樂生成提示"></textarea><div class="prompt-box-foot"><span><i class="live-dot"></i> 依照目前靈感即時更新</span><span id="promptGenreLabel"></span></div></div>
+          <div class="prompt-box panel"><div class="prompt-box-head"><div class="prompt-type"><span class="prompt-type-icon prompt-type-green">♫</span><div><b>Lyrics framework</b><small>SINGABLE HAKKA LYRICS</small></div></div><button class="copy-button" type="button" data-copy="lyricsPrompt"><span>▢</span> 一鍵複製</button></div><textarea id="lyricsPrompt" class="prompt-area lyrics-area" spellcheck="false" aria-label="客語歌詞框架"></textarea><div class="prompt-box-foot"><span><i class="live-dot"></i> 包含 Verse / Chorus 結構</span><span>可自行接續創作</span></div></div>
+        </div>
+        <div class="prompt-tip"><span>ⓘ</span> 產生的歌詞是創作框架。生成前請確認客語用字、腔調與發音拼寫。</div>
+      </section>
+      <section class="closing-banner"><span class="closing-mark" aria-hidden="true">山</span><div><div class="section-kicker">KEEP THE VOICE ALIVE</div><h2>一首新歌，從一句客話開始。</h2></div><a class="button button-light" href="#converter">回到轉寫器 <span aria-hidden="true">↑</span></a></section>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">山</span><span>山歌製作所<span class="brand-dot">.</span></span></a><span>一個為客語創作而生的小工具。</span><div><a href="https://hakkadict.moe.edu.tw/" target="_blank" rel="noreferrer">教育部臺灣客語辭典 ↗</a><a href="https://hakkadict.moe.edu.tw/resource_download/" target="_blank" rel="noreferrer">辭典詞條下載 ↗</a><a href="https://language.moe.gov.tw/001/Upload/files/site_content/M0001/language_112/wp-content/uploads/2023/06/%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88%E5%8F%8A%E4%BD%BF%E7%94%A8%E8%AA%AA%E6%98%8E.pdf" target="_blank" rel="noreferrer">客家語拼音方案 ↗</a></div><small>© 2026 山歌製作所</small></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
